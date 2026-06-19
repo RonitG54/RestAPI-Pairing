@@ -1,0 +1,352 @@
+:root {
+  --canvas: #0E0E12;
+  --surface: #18181F;
+  --surface-raised: #212029;
+  --ink: #F5F3EE;
+  --line: #2C2B35;
+  --muted: #6F6E7A;
+  --radius: 10px;
+  --accent: #E0762F;       /* overridden per mood via JS */
+  --accent-ink: #0E0E12;   /* text color on top of accent fill */
+
+  --ui-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono-font: "SF Mono", "Roboto Mono", Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--ui-font);
+}
+
+main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+}
+
+.masthead {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 1.5rem;
+}
+
+.wordmark {
+  font-size: clamp(3.2rem, 11vw, 6.2rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  margin: 0 0 0.6rem;
+  color: var(--ink);
+}
+
+.tagline {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin: 0;
+  max-width: 32ch;
+}
+
+/* ---------- Mood picker ---------- */
+
+.mood-row {
+  margin-bottom: 1.75rem;
+}
+
+.section-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin: 0 0 0.75rem;
+}
+
+.mood-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.mood-chip {
+  font-family: var(--ui-font);
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 0.65rem 1.15rem;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  transition: border-color 0.12s ease, transform 0.08s ease, background 0.12s ease, color 0.12s ease;
+  line-height: 1;
+}
+
+.mood-chip:hover {
+  border-color: var(--mood-color, var(--ink));
+}
+
+.mood-chip:focus-visible {
+  outline: 2px solid var(--mood-color, var(--ink));
+  outline-offset: 2px;
+}
+
+.mood-chip:active {
+  transform: scale(0.96);
+}
+
+.mood-chip .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--mood-color, var(--muted));
+  flex-shrink: 0;
+}
+
+.mood-chip.is-selected {
+  background: var(--mood-color, var(--ink));
+  color: var(--accent-ink);
+  border-color: var(--mood-color, var(--ink));
+}
+
+.mood-chip.is-selected .dot {
+  background: var(--accent-ink);
+}
+
+/* ---------- Status ---------- */
+
+.status-message {
+  font-size: 0.85rem;
+  color: var(--muted);
+  min-height: 1.1em;
+  margin: 0 0 1rem;
+}
+
+.status-message.is-error {
+  color: #FF6B5E;
+  font-weight: 700;
+}
+
+/* ---------- Specimen pair ---------- */
+
+.specimen-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+}
+
+.specimen-pair[hidden] {
+  display: none !important;
+}
+
+.specimen-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* The bold graphic move: each font's glyph sits on a solid
+   mood-colored block, not just outlined on a neutral surface. */
+.glyph-stage {
+  background: var(--mood-color, var(--accent));
+  padding: 2rem 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 9rem;
+  transition: background 0.15s ease;
+}
+
+.giant-glyph {
+  font-size: 5.4rem;
+  line-height: 1;
+  font-weight: 600;
+  color: var(--accent-ink);
+  transition: opacity 0.12s ease;
+}
+
+.specimen-box-body {
+  padding: 1.1rem 1.25rem 1.25rem;
+}
+
+.specimen-box-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.65rem;
+  gap: 0.5rem;
+}
+
+.role-tag {
+  font-family: var(--mono-font);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.family-tag {
+  font-family: var(--mono-font);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sample-line {
+  font-size: 1.15rem;
+  line-height: 1.4;
+  margin: 0 0 0.5rem;
+  word-wrap: break-word;
+  transition: opacity 0.12s ease;
+  min-height: 1.4em;
+  color: var(--ink);
+}
+
+.meta-line {
+  font-family: var(--mono-font);
+  font-size: 0.68rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.fading {
+  opacity: 0.15;
+}
+
+/* ---------- Type input row ---------- */
+
+.type-input-row {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.type-input-row[hidden] {
+  display: none !important;
+}
+
+#customText {
+  flex: 1;
+  font-family: var(--ui-font);
+  font-size: 0.95rem;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+#customText::placeholder {
+  color: var(--muted);
+}
+
+#customText:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.reroll-btn {
+  font-family: var(--ui-font);
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1.1rem;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.12s ease, transform 0.08s ease, background 0.12s ease;
+}
+
+.reroll-btn:hover {
+  border-color: var(--accent);
+  background: var(--surface-raised);
+}
+
+.reroll-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.reroll-btn:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  text-align: center;
+  padding: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.site-footer p {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.site-footer a {
+  color: var(--muted);
+  text-decoration: underline;
+}
+
+.site-footer a:hover {
+  color: var(--ink);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 560px) {
+  .specimen-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .giant-glyph {
+    font-size: 4.4rem;
+  }
+
+  .type-input-row {
+    flex-direction: column;
+  }
+
+  .reroll-btn {
+    justify-content: center;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .giant-glyph,
+  .sample-line,
+  .mood-chip,
+  .reroll-btn,
+  .glyph-stage {
+    transition: none;
+  }
+}

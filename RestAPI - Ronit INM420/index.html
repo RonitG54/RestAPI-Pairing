@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pairing &mdash; type pairing tool</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="masthead">
+    <h1 class="wordmark">Pairing</h1>
+    <p class="tagline">Find a type pairing by mood</p>
+  </header>
+
+  <main>
+
+    <section class="mood-row" aria-label="Choose a mood">
+      <p class="section-label">Pick a mood</p>
+      <div class="mood-chips" id="moodGrid">
+        <!-- mood chips injected by JS -->
+      </div>
+    </section>
+
+    <p id="statusMessage" class="status-message" role="status"></p>
+
+    <section id="resultsSection" class="specimen-pair" hidden>
+
+      <article class="specimen-box" id="boxHeading">
+        <div class="glyph-stage" id="glyphStageA">
+          <span class="giant-glyph" id="glyphA">Aa</span>
+        </div>
+        <div class="specimen-box-body">
+          <header class="specimen-box-head">
+            <span class="role-tag">Headline</span>
+            <span class="family-tag" id="familyNameA">&mdash;</span>
+          </header>
+          <p class="sample-line" id="sampleA">Type something to preview</p>
+          <p class="meta-line" id="metaA">&nbsp;</p>
+        </div>
+      </article>
+
+      <article class="specimen-box" id="boxBody">
+        <div class="glyph-stage" id="glyphStageB">
+          <span class="giant-glyph" id="glyphB">Aa</span>
+        </div>
+        <div class="specimen-box-body">
+          <header class="specimen-box-head">
+            <span class="role-tag">Body</span>
+            <span class="family-tag" id="familyNameB">&mdash;</span>
+          </header>
+          <p class="sample-line" id="sampleB">Type something to preview</p>
+          <p class="meta-line" id="metaB">&nbsp;</p>
+        </div>
+      </article>
+
+    </section>
+
+    <section class="type-input-row" id="typeInputRow" hidden>
+      <input type="text" id="customText" placeholder="Try your own text&hellip;" autocomplete="off" />
+      <button type="button" id="rerollBtn" class="reroll-btn" aria-label="Get another pairing for this mood">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12.5 7A5.5 5.5 0 1 1 10.6 3.1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M12.5 2.5V5.5H9.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Another pair
+      </button>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Ronit Gulati INM420 &middot; REST API &middot; Powered By <a href="https://developers.google.com/fonts/docs/developer_api" target="_blank" rel="noopener">Google Fonts Developer API</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
